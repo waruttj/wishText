@@ -1,0 +1,23 @@
+<script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
+
+<div class="sender-box">
+  <input type="text" id="name" placeholder="ชื่อของคุณ">
+  <textarea id="wish" placeholder="คำอวยพร..."></textarea>
+  <button onclick="sendWish()">ส่งขึ้นจอทีวี 🎉</button>
+</div>
+
+<script>
+  // เชื่อมต่อกับ Ably ด้วย API Key ของคุณ
+  const ably = new Ably.Realtime('4HyIew.K2IKoA:wlczcsUtfet1LLLYXUa2nVEmXJUejljYcLrRcQCR8O0');
+  const channel = ably.channels.get('new-year-wish');
+
+  function sendWish() {
+    const name = document.getElementById('name').value;
+    const wish = document.getElementById('wish').value;
+    
+    // ส่งข้อมูลไปที่ช่อง (Channel)
+    channel.publish('update', { name: name, message: wish });
+    alert("ส่งคำอวยพรแล้ว!");
+    document.getElementById('wish').value = ""; // ล้างช่องพิมพ์
+  }
+</script>

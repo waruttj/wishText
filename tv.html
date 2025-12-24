@@ -1,0 +1,31 @@
+<script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
+<style>
+  body { background: #1a1a1a; color: white; font-family: 'Kanit', sans-serif; overflow: hidden; }
+  #chat-box { 
+    display: flex; flex-direction: column-reverse; /* ให้ข้อความใหม่เริ่มจากล่าง */
+    height: 90vh; padding: 20px; overflow-y: auto;
+  }
+  .message { 
+    background: rgba(255,255,255,0.1); padding: 15px; 
+    margin: 10px 0; border-radius: 15px; border-left: 5px solid gold;
+    animation: slideUp 0.5s ease-out; /* เอฟเฟกต์เลื่อนขึ้น */
+  }
+  @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } }
+</style>
+
+<div id="chat-box">
+  </div>
+
+<script>
+  const ably = new Ably.Realtime('4HyIew.K2IKoA:wlczcsUtfet1LLLYXUa2nVEmXJUejljYcLrRcQCR8O0');
+  const channel = ably.channels.get('new-year-wish');
+
+  // รอฟังข้อความใหม่
+  channel.subscribe('update', function(item) {
+    const chatBox = document.getElementById('chat-box');
+    const newMsg = document.createElement('div');
+    newMsg.className = 'message';
+    newMsg.innerHTML = `<strong>${item.data.name}:</strong> ${item.data.message}`;
+    chatBox.prepend(newMsg); // เพิ่มข้อความใหม่ไว้ข้างบน (หรือใช้ append ถ้าอยากให้ไหลจากล่างไปบน)
+  });
+</script>
